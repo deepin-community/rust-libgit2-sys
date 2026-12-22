@@ -1,0 +1,25 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -40,3 +40,3 @@ path = "lib.rs"
+ [dependencies.libssh2-sys]
+-version = "0.2.19"
++version = "0.3"
+ optional = true
+--- a/Cargo.toml.orig
++++ b/Cargo.toml.orig
+@@ -24,3 +24,3 @@ path = "lib.rs"
+ libc = "0.2"
+-libssh2-sys = { version = "0.2.19", optional = true }
++libssh2-sys = { version = "0.3", optional = true }
+ libz-sys = { version = "1.1.0", default-features = false, features = ["libc"] }
+--- a/build.rs
++++ b/build.rs
+@@ -14,7 +14,7 @@ fn main() {
+     let try_to_use_system_libgit2 = !vendored && !zlib_ng_compat;
+     if try_to_use_system_libgit2 {
+         let mut cfg = pkg_config::Config::new();
+-        if let Ok(lib) = cfg.range_version("1.4.4".."1.6.0").probe("libgit2") {
++        if let Ok(lib) = cfg.range_version("1.4.4".."1.8.0").probe("libgit2") {
+             for include in &lib.include_paths {
+                 println!("cargo:root={}", include.display());
+             }
